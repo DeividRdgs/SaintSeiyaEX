@@ -1,37 +1,4 @@
 
-// ╔══════════════════════════════════════════════╗
-// ║  CONFIGURAÇÃO — COLE A URL DO APPS SCRIPT    ║
-// ╚══════════════════════════════════════════════╝
-const API_URL = "https://script.google.com/macros/s/AKfycbyHeTjW4NvbUBYWITS0YIyiL-k5kfxkTYiVSDfdEx0pij7W8FXd-LS_fKQk9qMkKEyZ/exec";
-// ════════════════════════════════════════════════
-
-// ─── Multi-guilda: slug da guilda da sessão (fallback: triade) ───
-// Lê _authState quando já existe; antes disso (ordem dos scripts defer:
-// app-part2 roda antes de app.js) cai para a sessão salva no localStorage,
-// para o fetch inicial de dados já sair com a guilda certa.
-function _guildFromStorage(campo) {
-  try {
-    var raw = localStorage.getItem('triade_auth_v1');
-    if (raw) {
-      var p = JSON.parse(raw);
-      if (p && p.token && p[campo]) return p[campo];
-    }
-  } catch (e) {}
-  return null;
-}
-function guildSlug() {
-  try {
-    if (typeof _authState !== 'undefined' && _authState && _authState.guild) return _authState.guild;
-  } catch (e) {}
-  return _guildFromStorage('guild') || 'triade';
-}
-function guildDisplayName() {
-  try {
-    if (typeof _authState !== 'undefined' && _authState && _authState.guildName) return _authState.guildName;
-  } catch (e) {}
-  return _guildFromStorage('guildName') || 'TRIADE';
-}
-
 // VERSÃO DO APP — atualize quando fizer mudanças relevantes
 const APP_VERSION = 'v3.0.0';
 const APP_VERSION_DATE = '10/05/2026';
@@ -243,19 +210,6 @@ function applyLangToUI() {
       }
     }
   } catch (e) {}
-  // Re-renderiza dados dinâmicos das abas da Guilda usando o cache atual
-  try {
-    if (typeof readCache === 'function') {
-      var cached = readCache();
-      if (cached && cached.data && typeof renderEverything === 'function') {
-        renderEverything(cached.data);
-      }
-    }
-  } catch (e) {}
-  // Re-renderiza stats também
-  try { if (typeof renderStats === 'function') renderStats(); } catch (e) {}
-  // Re-popula nick do usuário no hint (caso esteja na aba Update)
-  try { if (typeof initUpdatePoderTab === 'function') initUpdatePoderTab(); } catch (e) {}
 
   // 6. Atualiza meta tags da aba ativa
   try { if (typeof updateTabSEO === 'function' && _currentTab) updateTabSEO(_currentTab); } catch (e) {}

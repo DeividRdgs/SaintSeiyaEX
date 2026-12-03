@@ -2,7 +2,7 @@
 
 Guia completo de **Saint Seiya EX** (Rebirth 2 / Awakening EX): codex de 103 cavaleiros,
 34 artefatos e 165 cartas com skills traduzidas (pt/en/es), team builder, tier list,
-roleta e área de gestão da guilda TRIADE.
+roleta, calendário de banners, calculadora e download do jogo (Android/iOS).
 
 **Site:** https://saintseiyaex.netlify.app · **Discord:** https://discord.gg/JdjaESRjxF
 

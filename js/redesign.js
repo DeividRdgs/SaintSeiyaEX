@@ -368,32 +368,12 @@ if (typeof hideCardDetail === 'function') {
   if (pre) pre.remove();
 })();
 
-/* ---------- sub-aba Pendentes (lista de solicitações no painel da guilda) ---------- */
-function rdInitPendingTab() {
-  var body = document.getElementById('authAdminBody');
-  if (!body) return;
-  if (typeof _authState !== 'undefined' && _authState && _authState.token && typeof openAuthAdminPanel === 'function') {
-    body.innerHTML = '<div class="pending-hint">' + _rdUi('generic.loading', 'Carregando...') + '</div>';
-    openAuthAdminPanel();
-  } else {
-    body.innerHTML = '<div class="pending-hint">' + _rdUi('admin.loginToSee', 'Faça login como líder para ver as solicitações.') + '</div>';
-  }
-}
-// O renderer original abre o modal; com a lista morando na aba, o modal fica fechado
-if (typeof renderAuthAdminPanel === 'function') {
-  var _rdOrigRenderAdmin = renderAuthAdminPanel;
-  renderAuthAdminPanel = function (pendentes, senhaLegacy) {
-    _rdOrigRenderAdmin(pendentes, senhaLegacy);
-    var m = document.getElementById('authAdminModal');
-    if (m) m.classList.remove('active');
-  };
-}
 if (typeof runTabInitHook === 'function') {
   var _rdOrigTabHook = runTabInitHook;
   runTabInitHook = function (tabId) {
     // abas que dependem de heroes/cards/artifacts aguardam o carregamento
     // assíncrono (os skeletons estáticos das grades cobrem a espera)
-    var dataTabs = { cards: 1, artifacts: 1, team: 1, heroes: 1, tier: 1, stats: 1, vote: 1, update: 1, roleta: 1, elenco: 1 };
+    var dataTabs = { cards: 1, artifacts: 1, team: 1, heroes: 1, tier: 1, roleta: 1 };
     var needsData = dataTabs[tabId] &&
       (typeof CODEX_CARDS === 'undefined' || typeof CODEX_ARTIFACTS === 'undefined' || typeof CODEX_HEROES === 'undefined');
     if (needsData) {
@@ -401,11 +381,10 @@ if (typeof runTabInitHook === 'function') {
       return;
     }
     _rdOrigTabHook(tabId);
-    if (tabId === 'pendentes') rdInitPendingTab();
   };
 }
 
-/* ---------- variáveis de layout do trilho da guilda ---------- */
+/* ---------- variáveis de layout (altura do topbar) ---------- */
 function _rdRailVars() {
   var wrap = document.querySelector('.wrap');
   var tb = document.getElementById('topbar');

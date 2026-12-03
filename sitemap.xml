@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Sitemap TRIADE — rotas públicas reais da SPA (definidas em js/app-part2.js, TAB_ROUTES).
-     A área /guilda é privada e fica fora do sitemap (bloqueada no robots.txt). -->
+     A antiga área /guilda saiu do site (03/12/2026). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <!-- Página inicial -->
