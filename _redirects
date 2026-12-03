@@ -2,10 +2,10 @@
 # Isso permite que URLs como /team-builder, /herois, /artefatos, /guilda etc.
 # funcionem ao ser acessadas diretamente (SPA com History API)
 
-# Países bloqueados (pedido do dono, 03/12/2026): China, Hong Kong e Singapura veem só a página de aviso,
-# em QUALQUER caminho (inclui /baixar e /baixar-ios). Tem de ser a PRIMEIRA regra (vale a 1ª que casar).
+# Países bloqueados (pedido do dono, 03/12/2026): China, Hong Kong e Singapura veem um "404 Not Found" genérico
+# (sem falar de região, para não incentivar VPN) em QUALQUER caminho (inclui /baixar e /baixar-ios). Tem de ser a PRIMEIRA regra (vale a 1ª que casar).
 # O Worker do download bloqueia os mesmos países (Servidor/cf_download/src/index.js).
-/*    /bloqueado.html   404!   Country=cn,hk,sg
+/*    /nao-encontrado.html   404!   Country=cn,hk,sg
 
 # Arquivos especiais devem ser servidos com seu Content-Type correto
 /sitemap.xml   /sitemap.xml   200!
