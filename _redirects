@@ -17,6 +17,8 @@
 /baixar        https://saintseiyaex-download.saintseiyaex.workers.dev/eusds.apk   302
 # App de iPhone/iPad (.ipa sem assinatura; instala pelo Sideloadly), pelo Worker (contador iOS). Sobe com D:/MeuJogo/publicar_ipa_r2.ps1.
 /baixar-ios    https://saintseiyaex-download.saintseiyaex.workers.dev/SaintEX.ipa   302
+# Versão PC (instalador Windows SaintEX_Setup.exe), pelo Worker (contador downloads_pc). Sobe com Game/publicar_exe_r2.ps1.
+/baixar-pc     https://saintseiyaex-download.saintseiyaex.workers.dev/SaintEX_Setup.exe   302
 
 # Fallback SPA pra todo o resto
 /*    /index.html   200
